@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Navbar from "./Navbar";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -7,7 +8,7 @@ interface MainLayoutProps {
 function MainLayout({ children }: MainLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col bg-surface text-foreground">
-      {/* Navbar */}
+      <Navbar />
 
       <main id="main-content" className="flex-1">
         {children}
