@@ -1,27 +1,20 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "../../utils/cn";
-import "./Button.css";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
-type ButtonSize = "sm" | "md" | "lg";
+import {
+  buttonBaseStyles,
+  buttonVariantStyles,
+  buttonSizeStyles,
+} from "./buttonStyles";
+
+import type { ButtonVariant, ButtonSize } from "./buttonStyles";
+
+import "./Button.css";
 
 interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
 }
-
-const variantStyles: Record<ButtonVariant, string> = {
-  primary: "gaming-button gaming-button--primary",
-  secondary: "gaming-button gaming-button--secondary",
-  ghost:
-    "bg-transparent text-muted transition-colors duration-200 hover:text-foreground",
-};
-
-const sizeStyles: Record<ButtonSize, string> = {
-  sm: "px-3 py-2 text-sm",
-  md: "px-5 py-3 text-base",
-  lg: "px-7 py-4 text-lg",
-};
 
 function Button({
   variant = "primary",
@@ -35,12 +28,10 @@ function Button({
     <button
       type={type}
       className={cn(
-        "inline-flex items-center justify-center gap-2",
-        "font-semibold",
+        buttonBaseStyles,
         "disabled:cursor-not-allowed disabled:opacity-50",
-        "motion-reduce:transition-none",
-        variantStyles[variant],
-        sizeStyles[size],
+        buttonVariantStyles[variant],
+        buttonSizeStyles[size],
         className,
       )}
       {...props}
