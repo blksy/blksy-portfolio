@@ -35,3 +35,6 @@ export const navigationItems: NavigationItem[] = [
     icon: Mail,
   },
 ];
+export const sectionIds = navigationItems.map(({ href }) =>
+  href.replace("#", ""),
+);

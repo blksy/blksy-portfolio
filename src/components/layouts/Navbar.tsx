@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Mail, Menu, X } from "lucide-react";
 
+import useActiveSection from "../../../hooks/useActiveSection";
 import Container from "./Container";
-import { navigationItems } from "../../../data/navigation";
+import { navigationItems, sectionIds } from "../../../data/navigation";
 import { cn } from "../../utils/cn";
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const activeSection = useActiveSection(sectionIds);
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -86,22 +88,39 @@ function Navbar() {
           aria-label="Main navigation"
           className="hidden items-center gap-6 lg:flex"
         >
-          {mainNavigation.map(({ label, href, icon: Icon }) => (
-            <a
-              key={href}
-              href={href}
-              className="group relative flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-muted transition-colors duration-200 hover:text-primary focus-visible:text-primary"
-            >
-              <Icon size={15} aria-hidden="true" />
+          {mainNavigation.map(({ label, href, icon: Icon }) => {
+            const isActive = activeSection === href.slice(1);
 
-              {label}
+            return (
+              <a
+                key={href}
+                href={href}
+                aria-current={isActive ? "location" : undefined}
+                className={cn(
+                  "group relative flex items-center gap-2",
+                  "font-mono text-sm uppercase tracking-wider",
+                  "transition-colors duration-200",
+                  "hover:text-primary focus-visible:text-primary",
+                  isActive ? "text-primary" : "text-muted",
+                )}
+              >
+                <Icon size={15} aria-hidden="true" />
 
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-2 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full group-focus-visible:w-full motion-reduce:transition-none"
-              />
-            </a>
-          ))}
+                {label}
+
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute -bottom-2 left-0 h-px bg-primary",
+                    "transition-all duration-300",
+                    "group-hover:w-full group-focus-visible:w-full",
+                    "motion-reduce:transition-none",
+                    isActive ? "w-full" : "w-0",
+                  )}
+                />
+              </a>
+            );
+          })}
         </nav>
 
         {/* Desktop Contact CTA */}
