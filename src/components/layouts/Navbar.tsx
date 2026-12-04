@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Mail, Menu, X } from "lucide-react";
-
+import GamingLink from "../../../src/components/ui/GamingLink";
 import useActiveSection from "../../../hooks/useActiveSection";
 import Container from "./Container";
 import { navigationItems, sectionIds } from "../../../data/navigation";
@@ -124,13 +124,15 @@ function Navbar() {
         </nav>
 
         {/* Desktop Contact CTA */}
-        <a
+        <GamingLink
           href="#contact"
-          className="gaming-button gaming-button--primary hidden items-center gap-2 px-5 py-3 font-mono text-xs uppercase tracking-wider lg:inline-flex"
+          variant="primary"
+          size="md"
+          className="hidden font-mono text-xs uppercase tracking-wider lg:inline-flex"
         >
           <Mail size={16} aria-hidden="true" />
           Contact
-        </a>
+        </GamingLink>
 
         {/* Mobile menu toggle */}
         <button
