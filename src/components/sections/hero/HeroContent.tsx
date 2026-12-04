@@ -92,7 +92,9 @@ function HeroContent() {
       {/* Call to action */}
       <motion.div
         variants={heroItemVariants}
-        className="mt-8 flex flex-wrap items-center gap-4"
+        className=" mt-8 flex flex-col gap-3
+                    sm:flex-row sm:flex-wrap
+                    sm:items-center sm:gap-4"
       >
         <GamingLink
           href="#projects"

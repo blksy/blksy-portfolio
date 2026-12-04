@@ -35,7 +35,7 @@ function Hero() {
           <HeroContent />
 
           <motion.div
-            className="min-w-0"
+            className="mx-auto w-full min-w-0 max-w-lg lg:max-w-none"
             variants={playerCardVariants}
             initial={shouldReduceMotion ? false : "hidden"}
             animate="visible"
