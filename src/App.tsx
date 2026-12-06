@@ -1,13 +1,14 @@
 import MainLayout from "./components/layouts/MainLayout";
 import Container from "./components/layouts/Container";
 import SectionHeading from "./components/ui/SectionHeading";
+import About from "./components/sections/about/About";
 import Hero from "./components/sections/hero/Hero";
 
 function App() {
   return (
     <MainLayout>
       <Hero />
-
+      <About />
       {["about", "tech-stack", "projects", "contact"].map((id, index) => (
         <section
           key={id}

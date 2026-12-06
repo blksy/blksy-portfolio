@@ -14,6 +14,7 @@ interface SectionHeadingProps {
   variant?: HeadingVariant;
   align?: HeadingAlign;
   className?: string;
+  id?: string;
 }
 
 const variantStyles: Record<HeadingVariant, string> = {
@@ -42,6 +43,7 @@ function SectionHeading({
   variant = "purple",
   align = "left",
   className,
+  id,
 }: SectionHeadingProps) {
   return (
     <header
@@ -66,7 +68,10 @@ function SectionHeading({
           />
         )}
 
-        <h2 className="font-pixel text-lg uppercase text-foreground sm:text-2xl">
+        <h2
+          id={id}
+          className="font-pixel text-lg uppercase text-foreground sm:text-2xl"
+        >
           {title}
         </h2>
       </div>
